@@ -11,5 +11,5 @@ $${\color{yellow}ゆっくりしていってね}$$
 ![Windows Vista/7](Win7_icon.png)  
 
 ## [ライセンス](OFL.txt)  
-Copyright 2022 The BIZ UDGothic Project Authors (https://github.com/googlefonts/morisawa-biz-ud-mincho)  
+Copyright 2016 The M+ Project Authors.  
 Copyright 2026 windows7hakami   
