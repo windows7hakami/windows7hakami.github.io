@@ -13,3 +13,4 @@ $${\color{yellow}ゆっくりしていってね}$$
 ## [ライセンス](OFL.txt)  
 Copyright 2016 The M+ Project Authors.  
 Copyright 2026 windows7hakami   
+[M PLUS 1p](https://https://fonts.google.com/specimen/M+PLUS+1p)
