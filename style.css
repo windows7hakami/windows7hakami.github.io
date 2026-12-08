@@ -41,8 +41,7 @@ height: auto;
 
 .responsive-img {
 max-width: 600px;
-margin-top: 0.05em;
-margin-bottom: 0.05em;
+margin-block: 0.2em;
 }
 
 .Counter {
