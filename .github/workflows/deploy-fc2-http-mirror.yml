@@ -1,0 +1,46 @@
+# 下書き（未導入）: GitHub Pages本体 -> FC2ホームページ HTTPミラー同期
+# 配置先: .github/workflows/deploy-fc2-http-mirror.yml
+# 必要なSecrets: FC2_FTP_HOST / FC2_FTP_USER / FC2_FTP_PASSWORD
+# 注意:
+# - FC2側の .htaccess はシステム管理情報入りなので絶対に上書き・削除しない（除外済み）
+# - --delete は付けていない（本体で消したファイルはミラーに残る）
+# - FC2管理画面の「HTTPSリダイレクト」は有効にしないこと（一度有効にすると戻せない）
+name: Deploy FC2 HTTP mirror
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: fc2-http-mirror
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install lftp
+        run: sudo apt-get update && sudo apt-get install -y lftp
+
+      - name: Mirror to FC2 via FTP (passive)
+        env:
+          FC2_FTP_HOST: ${{ secrets.FC2_FTP_HOST }}
+          FC2_FTP_USER: ${{ secrets.FC2_FTP_USER }}
+          FC2_FTP_PASSWORD: ${{ secrets.FC2_FTP_PASSWORD }}
+        run: |
+          lftp -u "$FC2_FTP_USER","$FC2_FTP_PASSWORD" "$FC2_FTP_HOST" <<'EOF'
+          set ftp:passive-mode true
+          set ftp:ssl-allow no
+          set net:max-retries 2
+          set net:timeout 30
+          mirror --reverse --verbose \
+            --exclude-glob .git/ \
+            --exclude-glob .github/ \
+            --exclude-glob .htaccess \
+            --exclude-glob README.md \
+            ./ ./
+          bye
+          EOF
